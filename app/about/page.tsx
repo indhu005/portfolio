@@ -153,7 +153,8 @@ export default function About() {
               {[
                 { k: 'Based', v: 'Seattle, WA' },
                 { k: 'Focus', v: 'Systems, trust, and AI guardrails' },
-                { k: 'Experience', v: '8 years building products · 5+ years owning roadmaps, 0→1 through enterprise' },
+                { k: 'Experience', v: '8 years design · 5+ in product, 0→1 through enterprise' },
+                { k: 'AI Fluency', v: 'Fluent working with AI agents and LLMs — prototyping, building, and shipping with them daily' },
               ].map((field) => (
                 <div key={field.k} style={{ marginBottom: '20px' }}>
                   <div style={{
@@ -179,8 +180,21 @@ export default function About() {
                 textTransform: 'uppercase',
                 fontWeight: 700,
                 color: '#1C1917',
-                marginBottom: isMobile ? '24px' : '32px',
+                marginBottom: '4px',
               }}>Field notes</div>
+
+              <div style={{
+                fontFamily: 'var(--font-heading), serif',
+                fontStyle: 'italic',
+                fontWeight: 400,
+                fontSize: isMobile ? '24px' : isTablet ? '28px' : '32px',
+                lineHeight: '1.4',
+                color: '#1C1917',
+                maxWidth: '18ch',
+                margin: isMobile ? '0 0 40px' : '0 0 56px',
+              }}>
+                I decide who the system defers to.
+              </div>
 
               {[
                 {
@@ -191,6 +205,11 @@ export default function About() {
                 },
                 {
                   n: '02',
+                  label: 'Who decides',
+                  body: <>AI now decides more of what people see, trust, and act on, so guardrails matter more than polish. An enterprise ML platform earning trust inside a skeptical institution, and a media literacy tool built on judging for yourself, taught me the same lesson twice. <span style={{ color: '#1C1917', fontWeight: 500 }}>The interface is rarely the hard part. Deciding who the system should defer to is.</span></>,
+                },
+                {
+                  n: '03',
                   label: 'The bar',
                   body: <>The best products are invisible. An Apple Watch that catches a heartbeat and calls for help. If someone notices they're using your product, it hasn't done its job yet.</>,
                 },
@@ -246,9 +265,9 @@ export default function About() {
 
               <div style={{ marginBottom: '56px' }}>
                 {[
-                  { years: '2025 — Present', role: 'Product Manager / Builder', org: 'Stealth early-stage startup', note: 'AI-forward marketplace' },
+                  { years: '2025 — Present', role: 'Senior Product Designer', org: 'Stealth early-stage startup', note: 'AI-forward marketplace' },
                   { years: '2024 — 2025', role: 'Researcher', org: 'University of Washington', note: 'Misinformation Center' },
-                  { years: '2023 — 2024', role: 'Product Manager / Builder', org: 'Amento', note: 'LAT platform' },
+                  { years: '2023 — 2024', role: 'Senior Product Designer', org: 'Amento', note: 'LAT platform' },
                   { years: '2022 — 2023', role: 'Senior Designer', org: 'Handel Architects (NYC)' },
                   { years: '2021 — 2022', role: 'Founding Product Designer', org: 'Keye (Remote)', note: 'also Flock (3mo), SCB (2mo)' },
                   { years: '2018 — 2020', role: 'User Experience Designer', org: 'Gensler (Chicago)' },
