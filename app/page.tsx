@@ -98,7 +98,6 @@ const InfoPill = ({ title, meta, year, badge, isMobile }: { title: string; meta:
 export default function Home() {
   const router = useRouter()
   const [revealed, setRevealed] = useState(false)
-  const [heroNameTyped, setHeroNameTyped] = useState(false)
   const [splashFading, setSplashFading] = useState(false)
   const [splashVisible, setSplashVisible] = useState(false)
   const isMobile = useMediaQuery('(max-width: 768px)')
@@ -184,20 +183,6 @@ export default function Home() {
             marginLeft: 'auto',
             marginRight: 'auto',
           }}>
-          {/* Landing Game — now sits above the intro text, so it's the first
-              thing visible; same maxWidth as the wrapper so the grid's left
-              edge still lines up with the rest of the page. */}
-          <div style={{
-            marginTop: isMobile ? '20px' : isWideDesktop ? '16px' : '12px',
-            marginBottom: isMobile ? '20px' : isWideDesktop ? '36px' : '28px',
-          }}>
-            <LandingGameSimple
-              edgeLeft={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 56 : 36}
-              edgeRight={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 64 : 40}
-              edgeTop={0}
-            />
-          </div>
-
           {/* Home page content */}
           <main style={{
             // No card background here — only the title line below keeps one.
@@ -231,7 +216,7 @@ export default function Home() {
               letterSpacing: '-0.02em',
               ...revealStyle(0),
             }}>
-              <Typewriter text="Hi, I'm Indhu" startDelayMs={150} onDone={() => setHeroNameTyped(true)} />
+              <Typewriter text="Hi, I'm Indhu" startDelayMs={150} />
               <span style={{
                 position: 'absolute',
                 width: '1px',
@@ -254,9 +239,10 @@ export default function Home() {
               ...revealStyle(60),
             }}>
               {[
-                { label: 'Senior Product Designer', variant: 'solid', pin: false },
+                { label: 'Product Manager / Builder', variant: 'solid', pin: false },
+                { label: 'Previously Product Designer', variant: 'muted', pin: false },
                 { label: 'Seattle', variant: 'accent', pin: true },
-                { label: '0→1, AI/ML & Trustworthy Systems', variant: 'solid', pin: false },
+                { label: 'AI Products · 0→1 · Human-in-the-Loop', variant: 'solid', pin: false },
               ].map((item) => (
                 <span
                   key={item.label}
@@ -267,9 +253,9 @@ export default function Home() {
                     fontSize: isMobile ? '10.5px' : '11px',
                     fontWeight: 500,
                     letterSpacing: '0.01em',
-                    color: item.variant === 'solid' ? 'rgba(28, 25, 23, 0.85)' : '#4A6FD4',
-                    backgroundColor: item.variant === 'solid' ? 'rgba(28, 25, 23, 0.06)' : 'rgba(74, 114, 229, 0.1)',
-                    border: item.variant === 'solid' ? '1px solid rgba(28, 25, 23, 0.12)' : '1px solid rgba(74, 114, 229, 0.25)',
+                    color: item.variant === 'solid' ? 'rgba(28, 25, 23, 0.85)' : item.variant === 'muted' ? 'rgba(28, 25, 23, 0.5)' : '#4A6FD4',
+                    backgroundColor: item.variant === 'solid' ? 'rgba(28, 25, 23, 0.06)' : item.variant === 'muted' ? 'transparent' : 'rgba(74, 114, 229, 0.1)',
+                    border: item.variant === 'solid' ? '1px solid rgba(28, 25, 23, 0.12)' : item.variant === 'muted' ? '1px dashed rgba(28, 25, 23, 0.2)' : '1px solid rgba(74, 114, 229, 0.25)',
                     borderRadius: '7px',
                     padding: isMobile ? '5px 10px' : '6px 11px',
                   }}
@@ -292,26 +278,12 @@ export default function Home() {
               lineHeight: '1.6',
               color: 'rgba(28, 25, 23, 0.8)',
             }}>
-              <p style={{
-                fontFamily: 'var(--font-heading), serif',
-                fontSize: isMobile ? '18px' : isWideDesktop ? '22px' : '20px',
-                fontWeight: 700,
-                lineHeight: '1.35',
-                color: '#1C1917',
-                marginBottom: isMobile ? '14px' : '16px',
-                ...revealStyle(90),
-              }}>
-                {heroNameTyped && (
-                  <Typewriter text="Designing the boundary between what AI can do and where people stay in control." startDelayMs={150} showCursor={false} />
-                )}
-              </p>
-
               <p style={{ marginBottom: isMobile ? '12px' : '14px', ...revealStyle(120) }}>
-                8 years: Gensler, founding Keye, senior design on LAT. A marketplace that went YC. An enterprise platform at 96% adoption inside a politically sensitive institution.
+                Eight years taking products 0→1 and running them on data — founding staff at Keye (YC F24, 20K+ users, $1.5M pre-seed), product lead on LAT at 96% weekly adoption, and a petcare marketplace to live beta with 5,000 signups.
               </p>
 
               <p style={{ fontSize: isMobile ? '12.5px' : '13px', color: 'rgba(28, 25, 23, 0.5)', marginBottom: isMobile ? '4px' : '14px', ...revealStyle(140) }}>
-                Building for AI agents since 2025.
+                I interview users early, prototype in code, and ship in small steps.
               </p>
             </div>
             </div>
@@ -617,6 +589,20 @@ export default function Home() {
 
             </div>
           </section>
+
+          {/* Landing Game — a playful palate-cleanser after the work, before the
+              closing CTA; same maxWidth as the wrapper so the grid's left edge
+              still lines up with the rest of the page. */}
+          <div style={{
+            marginTop: isMobile ? '48px' : isWideDesktop ? '96px' : '80px',
+            marginBottom: isMobile ? '12px' : isWideDesktop ? '24px' : '16px',
+          }}>
+            <LandingGameSimple
+              edgeLeft={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 56 : 36}
+              edgeRight={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 64 : 40}
+              edgeTop={0}
+            />
+          </div>
 
           </div>
 

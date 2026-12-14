@@ -522,14 +522,14 @@ const caseStudies = {
     heroVideo: '/videos/lat/LAT%20AI%20Overrides%20-%20Laptop.mp4',
     heroVideoPlain: true,
     brief: {
-      context: 'Lead designer for an ML platform helping a university manage 60–80+ buildings across three campuses, delivered through a consulting engagement at Amento.',
+      context: 'Product manager and designer for an ML platform helping a university manage 60–80+ buildings across three campuses, delivered through a consulting engagement at Amento.',
       constraint: 'Legacy CMMS/ERP couldn\'t be disrupted, data had hard integrity boundaries, and capital decisions were political.',
       decision: 'Shipped as a modular API layer with human-in-the-loop AI: approval gates, visible reasoning, logged overrides.',
       tradeoff: 'Chose human review over full automation, even though it was slower than letting the model act on its own — the boiler incident validated staying cautious.'
     },
     tldr: {
-      role: 'Lead Product Designer (60% design, 40% strategy), at Amento',
-      team: '1 PM, 1 designer (me), 2 external engineers, client stakeholders',
+      role: 'Product Manager / Designer, at Amento',
+      team: 'Me (product lead + designer), 1 construction project manager, 2 external engineers, client stakeholders',
       timeline: '12 months (Jun 2023–May 2024)',
       impact: '95% pilot → 96% rollout adoption',
       skills: 'Enterprise UX · Trust-centered AI design · Stakeholder alignment · Field research · API-first architecture',
@@ -1311,7 +1311,7 @@ export async function generateMetadata({
       keywords: ['YC startup designer', 'founding designer', 'startup product design', 'credit marketplace', 'Chrome extension design', 'design systems', 'subscription marketplace', 'SaaS design']
     },
     lat: {
-      description: 'Lead Product Designer for LAT Platform — ML-driven lifecycle assessment for university campus maintenance. 96% weekly active use, 50%→92% data accuracy, 25% projected cost reduction.',
+      description: 'Product Manager / Designer for LAT Platform — ML-driven lifecycle assessment for university campus maintenance. 96% weekly active use, 50%→92% data accuracy, 25% projected cost reduction.',
       keywords: ['enterprise UX', 'trust-centered AI design', 'AI product design', 'university technology', 'predictive maintenance', 'lifecycle assessment', 'B2B design', 'decision intelligence']
     },
     'misinformation-center': {
