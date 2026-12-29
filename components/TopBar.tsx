@@ -17,7 +17,7 @@ function groupResults(items: SearchItem[]): [string, SearchItem[]][] {
 
 /** Minimal fixed top bar used sitewide in place of the old text sidebar —
  * a single compact floating pill (same dock treatment as BottomBar), not a
- * full-width spread bar. Wordmark/home link, search, Resume, LinkedIn, Work. */
+ * full-width spread bar. Wordmark/home link, search, Resume, Work. */
 export default function TopBar() {
   const router = useRouter()
   const pathname = usePathname()
@@ -121,6 +121,51 @@ export default function TopBar() {
 
           <span style={{ width: '1px', height: '14px', backgroundColor: 'rgba(28, 25, 23, 0.12)', flexShrink: 0 }} />
 
+          <AnimatePresence initial={false}>
+            {!searchOpen && (
+              <motion.div
+                key="links"
+                initial={{ opacity: 0, width: 0 }}
+                animate={{ opacity: 1, width: 'auto' }}
+                exit={{ opacity: 0, width: 0 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                style={{ display: 'flex', alignItems: 'center', gap: '16px', overflow: 'hidden', whiteSpace: 'nowrap' }}
+              >
+                <Link
+                  href="/#case-studies"
+                  className="topbar-link"
+                  style={{
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    color: 'rgba(28, 25, 23, 0.75)',
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Work
+                </Link>
+
+                <a
+                  href="/Indhu-Venkatachalam-Senior-Product-Design-Engineer.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="topbar-link"
+                  style={{
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    color: 'rgba(28, 25, 23, 0.75)',
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Resume
+                </a>
+
+                <span style={{ width: '1px', height: '14px', backgroundColor: 'rgba(28, 25, 23, 0.12)', flexShrink: 0 }} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <AnimatePresence mode="wait" initial={false}>
             {searchOpen ? (
               <motion.input
@@ -162,89 +207,6 @@ export default function TopBar() {
                   <path d="M12 12L16 16" stroke="#1C1917" strokeWidth="1.4" strokeLinecap="round" />
                 </svg>
               </motion.button>
-            )}
-          </AnimatePresence>
-
-          <AnimatePresence initial={false}>
-            {!searchOpen && (
-              <motion.div
-                key="links"
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                style={{ display: 'flex', alignItems: 'center', gap: '16px', overflow: 'hidden', whiteSpace: 'nowrap' }}
-              >
-                <span style={{ width: '1px', height: '14px', backgroundColor: 'rgba(28, 25, 23, 0.12)', flexShrink: 0 }} />
-
-                <Link
-                  href="/#case-studies"
-                  className="topbar-link"
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    color: 'rgba(28, 25, 23, 0.75)',
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  Work
-                </Link>
-
-                <a
-                  href="/Indhu-Venkatachalam-Senior-Product-Design-Engineer.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="topbar-link"
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    color: 'rgba(28, 25, 23, 0.75)',
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  Resume
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/indhu05/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="topbar-icon-btn"
-                >
-                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                    <rect x="1" y="1" width="16" height="16" rx="3" stroke="#1C1917" strokeWidth="1.3" />
-                    <circle cx="5.2" cy="5.4" r="1.05" fill="#1C1917" />
-                    <path d="M5.2 7.8V13" stroke="#1C1917" strokeWidth="1.3" strokeLinecap="round" />
-                    <path d="M8.3 13V9.8C8.3 8.6 9 7.8 10.1 7.8C11.1 7.8 11.7 8.5 11.7 9.8V13" stroke="#1C1917" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M8.3 13V8.1" stroke="#1C1917" strokeWidth="1.3" strokeLinecap="round" />
-                  </svg>
-                </a>
-
-                <Link
-                  href="/about"
-                  aria-label="About"
-                  className="topbar-icon-btn"
-                >
-                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                    <circle cx="9" cy="6.1" r="2.5" stroke="#1C1917" strokeWidth="1.3" />
-                    <path d="M3.6 14.5C4.2 11.5 6.3 9.9 9 9.9C11.7 9.9 13.8 11.5 14.4 14.5" stroke="#1C1917" strokeWidth="1.3" strokeLinecap="round" />
-                  </svg>
-                </Link>
-
-                <a
-                  href="mailto:indhuve05@gmail.com"
-                  aria-label="Email"
-                  className="topbar-icon-btn"
-                >
-                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                    <rect x="1.5" y="3.5" width="15" height="11" rx="1.6" stroke="#1C1917" strokeWidth="1.3" />
-                    <path d="M2 4.5L9 10L16 4.5" stroke="#1C1917" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-              </motion.div>
             )}
           </AnimatePresence>
         </motion.div>

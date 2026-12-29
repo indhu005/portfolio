@@ -672,25 +672,6 @@ export default function Home() {
             justifyContent: 'center',
           }}>
             <a
-              href="/about"
-              style={{
-                fontSize: isMobile ? '15px' : '16px',
-                fontWeight: 500,
-                color: 'rgba(28, 25, 23, 0.75)',
-                textDecoration: 'none',
-                borderBottom: '1px solid transparent',
-                transition: 'border-color 0.2s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderBottomColor = 'var(--accent)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderBottomColor = 'transparent'
-              }}
-            >
-              About
-            </a>
-            <a
               href="https://calendly.com/indhuve05/30min"
               target="_blank"
               rel="noopener noreferrer"

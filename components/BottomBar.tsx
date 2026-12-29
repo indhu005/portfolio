@@ -37,17 +37,6 @@ const items: NavItem[] = [
     ),
   },
   {
-    key: 'about',
-    href: '/about',
-    label: 'About',
-    icon: (active) => (
-      <svg width="22" height="22" viewBox="0 0 19 19" fill="none" aria-hidden="true">
-        <circle cx="9.5" cy="6.3" r="2.6" stroke={active ? ICON_COLOR_ACTIVE : ICON_COLOR_INACTIVE} strokeWidth="1.6" />
-        <path d="M3.8 15.2C4.4 12 6.6 10.3 9.5 10.3C12.4 10.3 14.6 12 15.2 15.2" stroke={active ? ICON_COLOR_ACTIVE : ICON_COLOR_INACTIVE} strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
     key: 'contact',
     href: 'mailto:indhuve05@gmail.com',
     label: 'Contact',
