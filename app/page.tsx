@@ -183,6 +183,19 @@ export default function Home() {
             marginLeft: 'auto',
             marginRight: 'auto',
           }}>
+          {/* Landing Game — pushed to the top so it's the first thing seen,
+              before the hero text; same maxWidth as the wrapper so the grid's
+              left edge still lines up with the rest of the page. */}
+          <div style={{
+            marginBottom: isMobile ? '32px' : isWideDesktop ? '56px' : '48px',
+          }}>
+            <LandingGameSimple
+              edgeLeft={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 56 : 36}
+              edgeRight={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 64 : 40}
+              edgeTop={0}
+            />
+          </div>
+
           {/* Home page content */}
           <main style={{
             // No card background here — only the title line below keeps one.
@@ -279,7 +292,7 @@ export default function Home() {
               color: 'rgba(28, 25, 23, 0.8)',
             }}>
               <p style={{ marginBottom: isMobile ? '12px' : '14px', ...revealStyle(120) }}>
-                Eight years taking products 0→1 and running them on data — founding staff at Keye (YC F24, 20K+ users, $1.5M pre-seed), product lead on LAT at 96% weekly adoption, and a petcare marketplace to live beta with 5,000 signups.
+                Product Manager taking products 0→1, currently launching guardrails for AI/ML products — founding staff at Keye (YC F24, 20K+ users, $1.5M pre-seed) and product lead on LAT at 96% weekly adoption.
               </p>
 
               <p style={{ fontSize: isMobile ? '12.5px' : '13px', color: 'rgba(28, 25, 23, 0.5)', marginBottom: isMobile ? '4px' : '14px', ...revealStyle(140) }}>
@@ -589,20 +602,6 @@ export default function Home() {
 
             </div>
           </section>
-
-          {/* Landing Game — a playful palate-cleanser after the work, before the
-              closing CTA; same maxWidth as the wrapper so the grid's left edge
-              still lines up with the rest of the page. */}
-          <div style={{
-            marginTop: isMobile ? '48px' : isWideDesktop ? '96px' : '80px',
-            marginBottom: isMobile ? '12px' : isWideDesktop ? '24px' : '16px',
-          }}>
-            <LandingGameSimple
-              edgeLeft={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 56 : 36}
-              edgeRight={isMobile ? 20 : isTablet ? 32 : isWideDesktop ? 64 : 40}
-              edgeTop={0}
-            />
-          </div>
 
           </div>
 
